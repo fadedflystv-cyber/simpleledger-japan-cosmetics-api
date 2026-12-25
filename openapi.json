@@ -1,0 +1,141 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SimpleLedger Japan Cosmetics Ingredient Check API",
+    "version": "1.0.0",
+    "description": "Unofficial. Not legal or regulatory advice. Verify with MHLW or a registered importer. Not affiliated with the Ministry of Health, Labour and Welfare. An ingredient that is not listed in these appendices is not thereby permitted. This API does not determine that a formula complies with Japanese law. Source: Ministry of Health, Labour and Welfare, Standards for Cosmetics (English provisional translation), https://www.mhlw.go.jp/content/001257665.pdf, used under Public Data License 1.0. Parsed and structured by SimpleLedger; MHLW did not create this structured form.",
+    "x-stripe-payment-links": {
+      "starter": "https://buy.stripe.com/14A8wO8v68az2qB5MIcbC2v",
+      "pro": "https://buy.stripe.com/00w00ibHiaiHe9j4IEcbC2w",
+      "business": "https://buy.stripe.com/5kQcN43aMcqPghr5MIcbC2x"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://japan-cosmetics-api.simulatornfl.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/ingredients": {
+      "get": {
+        "summary": "Look up an ingredient",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matches"
+          },
+          "401": {
+            "description": "Invalid or missing key"
+          }
+        }
+      }
+    },
+    "/v1/ingredients/{id}": {
+      "get": {
+        "summary": "One structured entry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entry"
+          }
+        }
+      }
+    },
+    "/v1/formula": {
+      "post": {
+        "summary": "Check a formula",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Per-ingredient findings"
+          }
+        }
+      }
+    },
+    "/v1/categories": {
+      "get": {
+        "summary": "List the categories",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Categories"
+          }
+        }
+      }
+    },
+    "/v1/keys/free": {
+      "post": {
+        "summary": "Issue a signed free key, 100 calls/month",
+        "responses": {
+          "200": {
+            "description": "Key"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "MCP endpoint. tools/list is open; tools/call needs the API key.",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

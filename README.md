@@ -10,7 +10,7 @@ Look up an ingredient in Japan's Standards for Cosmetics, check a formula, and l
 
 | Plan | Price / month | Calls / month | How to get a key |
 |---|---:|---:|---|
-| Free | $0 | 100 | `POST /v1/keys/free` (no email) |
+| Free | $0 | 20 | `POST /v1/keys/free` (no email) |
 | Starter | $29 | 5,000 | [Buy Starter](https://buy.stripe.com/14A8wO8v68az2qB5MIcbC2v) |
 | Pro | $79 | 25,000 | [Buy Pro](https://buy.stripe.com/00w00ibHiaiHe9j4IEcbC2w) |
 | Business | $199 | 100,000 | [Buy Business](https://buy.stripe.com/5kQcN43aMcqPghr5MIcbC2x) |
@@ -28,7 +28,7 @@ Pass the key as `Authorization: Bearer <key>` or `X-API-Key: <key>`.
 | `POST /v1/formula` | key | Check a formula. Body: `{"ingredients": ["Boric acid", {"name": "Phenoxyethanol", "amount_g_per_100g": 2}]}`, optional `product_category` and `cosmetic_type` |
 | `GET /v1/categories` | key | List the categories |
 | `POST /mcp` | key for `tools/call` | MCP tools `lookup_ingredient`, `check_formula`, `list_categories` |
-| `POST /v1/keys/free` | none | Free key, 100 calls/month, no email |
+| `POST /v1/keys/free` | none | Free key, 20 calls/month, no email |
 | `GET /health` | none | Status and entry count |
 | `GET /openapi.json` | none | OpenAPI spec (also in this repo as [openapi.json](openapi.json)) |
 

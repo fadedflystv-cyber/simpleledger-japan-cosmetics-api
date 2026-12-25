@@ -101,7 +101,7 @@
     },
     "/v1/keys/free": {
       "post": {
-        "summary": "Issue a signed free key, 100 calls/month",
+        "summary": "Issue a signed free key, 20 calls/month",
         "responses": {
           "200": {
             "description": "Key"
